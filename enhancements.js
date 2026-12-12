@@ -88,8 +88,11 @@ function saveActive(){
   exerciseNames.push(exercise.name);
   movementIds.push(exercise.movementId ?? null);
  });
+ const extraMoves=currentWorkout.flexible ? currentWorkout.groups.at(-1).exercises.map(exercise=>({
+  id:exercise.movementId,name:exercise.name,category:exercise.category,unit:exercise.unit
+ })) : [];
  localStorage.setItem(ACTIVE_KEY,JSON.stringify({
-  workoutId:currentWorkoutId,sessionStart,savedAt:Date.now(),exerciseNames,movementIds,setData
+  workoutId:currentWorkoutId,sessionStart,savedAt:Date.now(),exerciseNames,movementIds,setData,extraMoves
  }));
 }
 function clearActive(){localStorage.removeItem(ACTIVE_KEY)}
@@ -109,7 +112,7 @@ function persistence(){
 function restore(){
  const s=savedActive();if(!s?.workoutId||!s.sessionStart||!WORKOUTS[s.workoutId])return;
  if(Date.now()-s.sessionStart>12*60*60*1000&&!confirm('An unfinished workout from more than 12 hours ago was found. Resume it?')){clearActive();return}
- openWorkout(s.workoutId,s.movementIds ?? [],s.exerciseNames ?? []);
+ openWorkout(s.workoutId,s.movementIds ?? [],s.exerciseNames ?? [],s.extraMoves ?? []);
  let index=0;
  eachExercise(currentWorkout,exercise=>{
   const savedName=s.exerciseNames?.[index]??exercise.replaces??exercise.name;

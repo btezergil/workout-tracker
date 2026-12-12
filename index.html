@@ -191,6 +191,10 @@
   .workout-slot select { width: 100%; min-height: 44px; font-size: 16px; color-scheme: dark; text-align: left; }
   .workout-slot span { color: var(--muted); font-size: 12px; }
   .workout-slot button { flex-shrink: 0; white-space: nowrap; }
+  .extra-exercises { margin: 12px 0; }
+  .extra-exercises summary { display: list-item; padding: 10px 14px; color: var(--push); cursor: pointer; }
+  .extra-exercises .workout-slot { align-items: stretch; flex-direction: column; }
+  .extra-exercise-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .past-add-set { margin-left: 8px; }
   .past-set-row .log-input { flex: 1; min-width: 0; max-width: 100px; min-height: 40px; }
   .past-set-button { background: none; border: 0; color: var(--push); cursor: pointer; font: inherit; min-height: 44px; padding: 0 6px; }
@@ -1242,7 +1246,7 @@ const WORKOUTS = {
   },
 
   'gym-flex-push': {
-    id: 'gym-flex-push', name: 'Gym Flexible Push', type: 'push', sub: '3 chest · 2 shoulders · 2 triceps · 1 core',
+    id: 'gym-flex-push', name: 'Gym Flexible Push', type: 'push', flexible: true, sub: '3 chest · 2 shoulders · 2 triceps · 1 core',
     info: 'Choose a move from the matching group for each slot. You can switch before logging that slot, or skip it by leaving its sets unfinished. The examples show suggested working sets. Rest 2–3 minutes for demanding lifts and 60–90 seconds for isolation work.',
     groups: [
       { label: 'Chest', exercises: [
@@ -1265,7 +1269,7 @@ const WORKOUTS = {
   },
 
   'gym-flex-pull': {
-    id: 'gym-flex-pull', name: 'Gym Flexible Pull', type: 'pull', sub: '3 back · 1 shoulders · 2 biceps · 1 forearms · 1 core',
+    id: 'gym-flex-pull', name: 'Gym Flexible Pull', type: 'pull', flexible: true, sub: '3 back · 1 shoulders · 2 biceps · 1 forearms · 1 core',
     info: 'Choose a move from the matching group for each slot. You can switch before logging that slot, or skip it by leaving its sets unfinished. The examples show suggested working sets. Rest 2–3 minutes for demanding lifts and 60–90 seconds for isolation work.',
     groups: [
       { label: 'Back', exercises: [
@@ -1607,7 +1611,7 @@ let lastSessionData = null; // holds last session info while building workout HT
 function exerciseForSlot(slot, movementId, fallbackName) {
   const options = movementLibrary.choices(slot.category);
   const move = options.find(option => option.id === movementId) ??
-    (fallbackName && movementId ? { id: movementId, name: fallbackName } : null) ??
+    (fallbackName && movementId ? { id: movementId, name: fallbackName, unit: slot.unit } : null) ??
     options.find(option => option.id === slot.defaultMove);
   const slotScheme = slot.slotScheme ?? slot.scheme;
   const sets = slotScheme.split(' × ')[0];
@@ -1697,7 +1701,73 @@ function addLiveMovePicker(exercise, index) {
   });
 }
 
-function openWorkout(id, movementIds = [], exerciseNames = []) {
+function extraExercise(move) {
+  return exerciseForSlot({
+    category: move.category,
+    slot: 'Extra ' + move.category.toLowerCase(),
+    defaultMove: move.id,
+    scheme: '2 × 10–15',
+    unit: move.unit
+  }, move.id, move.name);
+}
+
+function buildExtraExercisePicker(onAdd) {
+  const picker = document.createElement('details');
+  picker.className = 'ex-card extra-exercises';
+  picker.innerHTML = '<summary>+ Add exercise</summary>' +
+    '<div class="workout-slot"><label><span>Choose from Moves</span><select class="log-input"></select></label>' +
+    '<div class="extra-exercise-actions"><button type="button" class="past-set-button">Add selected move</button>' +
+    '<button type="button" class="past-set-button">+ Create new move</button></div></div>';
+  const select = picker.querySelector('select');
+  const [addButton, createButton] = picker.querySelectorAll('button');
+
+  function refreshOptions() {
+    const selected = select.value;
+    select.replaceChildren(new Option('Choose an exercise', ''));
+    for (const category of movementLibrary.categories) {
+      const group = document.createElement('optgroup');
+      group.label = category;
+      group.append(...movementLibrary.choices(category).map(move => new Option(move.name, move.id)));
+      if (group.childElementCount) select.append(group);
+    }
+    if ([...select.options].some(option => option.value === selected)) select.value = selected;
+    addButton.disabled = !select.value;
+  }
+
+  function add(id) {
+    const move = movementLibrary.choices().find(option => option.id === id);
+    if (!move) return refreshOptions();
+    onAdd(extraExercise(move), picker);
+    picker.open = false;
+    select.value = '';
+    addButton.disabled = true;
+    picker.querySelector('summary').focus();
+  }
+
+  picker.addEventListener('toggle', () => { if (picker.open) refreshOptions(); });
+  select.addEventListener('focus', refreshOptions);
+  select.addEventListener('change', () => { addButton.disabled = !select.value; });
+  addButton.disabled = true;
+  addButton.addEventListener('click', () => add(select.value));
+  createButton.addEventListener('click', () => movementLibrary.addForSlot('', add));
+  return picker;
+}
+
+function appendLiveExercise(exercise, picker) {
+  const index = currentWorkout.groups.reduce((count, group) => count + group.exercises.length, 0);
+  currentWorkout.groups.at(-1).exercises.push(exercise);
+  setData[index] = initialSets(exercise);
+  const color = currentWorkout.type === 'push' ? 'var(--push)' : 'var(--pull)';
+  picker.insertAdjacentHTML('beforebegin', buildExCard(exercise, index, color, false));
+  addLiveMovePicker(exercise, index);
+  if (sessionActive) {
+    document.getElementById('log-' + index).style.display = 'block';
+    renderSets(index);
+  }
+  document.getElementById('workout-content').dispatchEvent(new Event('workout-move-changed'));
+}
+
+function openWorkout(id, movementIds = [], exerciseNames = [], extraMoves = []) {
   currentWorkoutId = id;
   sessionActive = false;
   setData = {};
@@ -1715,6 +1785,7 @@ function openWorkout(id, movementIds = [], exerciseNames = []) {
       })
     }))
   };
+  if (wkt.flexible) wkt.groups.push({ label: null, exercises: extraMoves.map(extraExercise) });
   currentWorkout = wkt;
 
   // Reset AMRAP timer state
@@ -1748,6 +1819,7 @@ function openWorkout(id, movementIds = [], exerciseNames = []) {
       index++;
     }
   }
+  if (wkt.flexible) content.querySelector('.start-btn').before(buildExtraExercisePicker(appendLiveExercise));
   showScreen('workout');
 }
 
@@ -2161,6 +2233,11 @@ function showPastWorkoutExercises() {
   ];
   for (const exercise of exercises) {
     container.append(buildPastExercise(exercise.slot ? exerciseForSlot(exercise) : exercise));
+  }
+  if (workout.flexible) {
+    container.append(buildExtraExercisePicker((exercise, picker) => {
+      picker.before(buildPastExercise(exercise));
+    }));
   }
 }
 
