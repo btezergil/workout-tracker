@@ -95,7 +95,7 @@ const movementLibrary = (() => {
 
   function choices(category) {
     return [...seeds, ...customMoves(readEntries())]
-      .filter(move => move.category === category)
+      .filter(move => !category || move.category === category)
       .sort((a, b) => a.name.localeCompare(b.name));
   }
 
@@ -227,7 +227,7 @@ const movementLibrary = (() => {
     removeButton.hidden = !move?.custom;
     document.getElementById('movement-editor-title').textContent = move?.name ?? 'Add movement';
     fields.moveName.value = move?.name ?? '';
-    fields.category.value = move?.category ?? (category || filter.value);
+    fields.category.value = move?.category ?? (callback ? category : filter.value);
     fields.unit.value = move?.unit === 'sec' ? 'sec' : 'reps';
     fields.setup.value = move?.setup ?? '';
     fields.workingKg.value = move?.workingKg ?? '';
@@ -351,5 +351,5 @@ const movementLibrary = (() => {
   form.addEventListener('submit', save);
   removeButton.addEventListener('click', remove);
 
-  return { choices, addForSlot, open, openFromWorkout, returnToWorkout };
+  return { categories, choices, addForSlot, open, openFromWorkout, returnToWorkout };
 })();
