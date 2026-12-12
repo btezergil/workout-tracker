@@ -252,11 +252,11 @@ const movementLibrary = (() => {
     const entries = readEntries();
     const entry = {
       setup: fields.setup.value.trim(),
-      workingKg: numberOrNull(fields.workingKg.value),
+      workingKg: numberOrNull(normalizeWeight(fields.workingKg.value)),
       pr: null
     };
     if (!fields.workingSeconds.disabled) entry.workingSeconds = numberOrNull(fields.workingSeconds.value);
-    const kg = numberOrNull(fields.prKg.value);
+    const kg = numberOrNull(normalizeWeight(fields.prKg.value));
     const count = numberOrNull(fields.prCount.value);
     if (kg !== null || count !== null) entry.pr = { kg, count };
     if (editing?.assisted && ((entry.workingKg !== null && entry.workingKg >= 0) ||

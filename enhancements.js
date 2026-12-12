@@ -44,10 +44,9 @@ function program(){
 }
 function aliases(){if(typeof getLastSession!=='function')return;const old=getLastSession;getLastSession=function(id){const r=old(id);if(r?.map){if(r.map['Pull-up (eccentric focus)']&&!r.map['Pull-up (unassisted)'])r.map['Pull-up (unassisted)']=r.map['Pull-up (eccentric focus)'];if(r.map['Wide-grip pull-up (eccentric focus)']&&!r.map['Wide-grip pull-up (unassisted)'])r.map['Wide-grip pull-up (unassisted)']=r.map['Wide-grip pull-up (eccentric focus)']}return r}}
 function bikeCard(){
- const home=document.querySelector('#screen-home .scroll-area');if(!home||document.getElementById('bike-zone2-card'))return;
- const section=document.createElement('div');section.className='section-label';section.textContent='Cardio';section.id='bike-zone2-section';
+ const menu=document.getElementById('workout-menu-cardio');if(!menu||document.getElementById('bike-zone2-card'))return;
  const card=document.createElement('div');card.className='split-card';card.id='bike-zone2-card';card.setAttribute('onclick',"openWorkout('bike-zone2')");card.innerHTML='<div class="split-dot" style="background:var(--bike)"></div><div class="split-info"><div class="split-name">Zone 2 Bike <span class="badge badge-bike">Aerobic</span></div><div class="split-meta">Easy conversational pace · 30–45 min</div></div><div class="split-arrow">›</div>';
- const anchor=[...home.querySelectorAll('.section-label')].find(e=>/Travel/i.test(e.textContent))||home.querySelector('.nav-spacer');anchor?anchor.before(section,card):home.append(section,card);
+ menu.append(card);
 }
 function counts(){
  // Estimates include a short warm-up, normal set rests and equipment changes.
@@ -128,7 +127,24 @@ function restore(){
 function bikeHistory(){document.querySelectorAll('#history-content .history-card').forEach(c=>{const n=c.querySelector('.history-name');if(!n||!/Zone 2 Bike/.test(n.textContent))return;const d=n.querySelector('span');if(d)d.style.background='var(--bike)';if(c.dataset.hasDuration==='false')return;[...c.children].forEach(x=>{if(/No sets logged/.test(x.textContent||''))x.textContent='Duration tracked · Zone 2 aerobic ride'})})}
 function historyDecor(){if(typeof renderHistory!=='function')return;const old=renderHistory;renderHistory=function(){old();bikeHistory()}}
 function styles(){const s=document.createElement('style');s.textContent=`:root{--bike:#38bdf8;--bike-bg:#06222b}#screen-workout{height:100dvh;min-height:0;overflow:hidden}#screen-workout .topbar{flex-shrink:0}#screen-workout .timer-bar{position:sticky;top:0;z-index:9;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.28)}#screen-workout .scroll-area{min-height:0}.history-transfer-actions{display:flex;align-items:center;gap:10px}.history-transfer-btn,.history-clear-btn{appearance:none;border:0;background:none;font:inherit;font-size:13px;font-weight:500;cursor:pointer;padding:5px 0}.history-transfer-btn{color:var(--push)}.history-clear-btn{color:#c44}.badge-bike{background:var(--bike-bg);color:var(--bike)}@media(max-width:380px){.history-transfer-actions{gap:8px}.history-transfer-btn,.history-clear-btn{font-size:12px}}`;document.head.appendChild(s)}
-function init(){program();aliases();styles();bikeCard();transferUI();historyDecor();persistence();counts();restore()}
+function workoutMenus() {
+ const key = 'workout_collapsed_menus';
+ const menus = [...document.querySelectorAll('#screen-home details.workout-menu')];
+ let saved = [];
+ try {
+  const value = JSON.parse(localStorage.getItem(key));
+  if (Array.isArray(value)) saved = value;
+ } catch {}
+ for (const menu of menus) menu.open = !saved.includes(menu.id);
+ for (const menu of menus) {
+  menu.addEventListener('toggle', () => {
+   try {
+    localStorage.setItem(key, JSON.stringify(menus.filter(section => !section.open).map(section => section.id)));
+   } catch {}
+  });
+ }
+}
+function init(){program();aliases();styles();bikeCard();workoutMenus();transferUI();historyDecor();persistence();counts();restore()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 

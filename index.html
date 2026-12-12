@@ -176,6 +176,12 @@
   }
   .log-input:focus { outline: none; border-color: var(--push); }
   .log-input::placeholder { color: var(--dim); }
+  .log-input[inputmode="numeric"], input[data-weight] { text-align: right; font-size: 16px; }
+  .workout-menu { margin: 0 0 8px; min-width: 0; }
+  .workout-menu > summary {
+    display: list-item; margin: 0 0 8px; padding: 12px 14px;
+    color: var(--text); background: var(--surface); border-radius: var(--radius); cursor: pointer;
+  }
 
   .start-btn.past-workout-action { margin: 0 0 12px; }
   .past-entry-fields { display: grid; gap: 12px; margin-bottom: 16px; }
@@ -475,170 +481,186 @@
   </div>
   <div class="scroll-area">
 
-    <div class="section-label">Home Gym</div>
+    <details class="workout-menu" id="workout-menu-home-gym" open>
+      <summary class="section-label">Home Gym</summary>
 
-    <div class="split-card" onclick="openWorkout('push-a')">
-      <div class="split-dot" style="background:var(--push)"></div>
-      <div class="split-info">
-        <div class="split-name">Push A <span class="badge badge-push">Push</span></div>
-        <div class="split-meta">Chest, shoulders, legs & core · 8 exercises · ~55–65 min</div>
+      <div class="split-card" onclick="openWorkout('push-a')">
+        <div class="split-dot" style="background:var(--push)"></div>
+        <div class="split-info">
+          <div class="split-name">Push A <span class="badge badge-push">Push</span></div>
+          <div class="split-meta">Chest, shoulders, legs & core · 8 exercises · ~55–65 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('pull-a')">
-      <div class="split-dot" style="background:var(--pull)"></div>
-      <div class="split-info">
-        <div class="split-name">Pull A <span class="badge badge-pull">Pull</span></div>
-        <div class="split-meta">Back, biceps & forearms · 7 exercises · ~50–65 min</div>
+      <div class="split-card" onclick="openWorkout('pull-a')">
+        <div class="split-dot" style="background:var(--pull)"></div>
+        <div class="split-info">
+          <div class="split-name">Pull A <span class="badge badge-pull">Pull</span></div>
+          <div class="split-meta">Back, biceps & forearms · 7 exercises · ~50–65 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('push-b')">
-      <div class="split-dot" style="background:var(--push)"></div>
-      <div class="split-info">
-        <div class="split-name">Push B <span class="badge badge-push">Push</span></div>
-        <div class="split-meta">Shoulders, triceps, legs & core · 8 exercises · ~60–70 min</div>
+      <div class="split-card" onclick="openWorkout('push-b')">
+        <div class="split-dot" style="background:var(--push)"></div>
+        <div class="split-info">
+          <div class="split-name">Push B <span class="badge badge-push">Push</span></div>
+          <div class="split-meta">Shoulders, triceps, legs & core · 8 exercises · ~60–70 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('pull-b')">
-      <div class="split-dot" style="background:var(--pull)"></div>
-      <div class="split-info">
-        <div class="split-name">Pull B <span class="badge badge-pull">Pull</span></div>
-        <div class="split-meta">Back, posterior chain & grip · 8 exercises · ~55–65 min</div>
+      <div class="split-card" onclick="openWorkout('pull-b')">
+        <div class="split-dot" style="background:var(--pull)"></div>
+        <div class="split-info">
+          <div class="split-name">Pull B <span class="badge badge-pull">Pull</span></div>
+          <div class="split-meta">Back, posterior chain & grip · 8 exercises · ~55–65 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
+    </details>
 
-    <div class="section-label">Gym</div>
+    <details class="workout-menu" id="workout-menu-gym" open>
+      <summary class="section-label">Gym</summary>
 
-    <div class="split-card" onclick="openWorkout('gym-push-a')">
-      <div class="split-dot" style="background:var(--push)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Push A <span class="badge badge-push">Push</span></div>
-        <div class="split-meta">Chest emphasis · 7 exercises · 22 working sets · ~60–75 min</div>
+      <div class="split-card" onclick="openWorkout('gym-push-a')">
+        <div class="split-dot" style="background:var(--push)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Push A <span class="badge badge-push">Push</span></div>
+          <div class="split-meta">Chest emphasis · 7 exercises · 22 working sets · ~60–75 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('gym-pull-a')">
-      <div class="split-dot" style="background:var(--pull)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Pull A <span class="badge badge-pull">Pull</span></div>
-        <div class="split-meta">Rows, rear delts & upper-back control · 7 exercises · 20 working sets · ~50–65 min</div>
+      <div class="split-card" onclick="openWorkout('gym-pull-a')">
+        <div class="split-dot" style="background:var(--pull)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Pull A <span class="badge badge-pull">Pull</span></div>
+          <div class="split-meta">Rows, rear delts & upper-back control · 7 exercises · 20 working sets · ~50–65 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('gym-push-b')">
-      <div class="split-dot" style="background:var(--push)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Push B <span class="badge badge-push">Push</span></div>
-        <div class="split-meta">Shoulders & triceps emphasis · 7 exercises · 22 working sets · ~60–75 min</div>
+      <div class="split-card" onclick="openWorkout('gym-push-b')">
+        <div class="split-dot" style="background:var(--push)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Push B <span class="badge badge-push">Push</span></div>
+          <div class="split-meta">Shoulders & triceps emphasis · 7 exercises · 22 working sets · ~60–75 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('gym-pull-b')">
-      <div class="split-dot" style="background:var(--pull)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Pull B <span class="badge badge-pull">Pull</span></div>
-        <div class="split-meta">Pull-up progression, lats & posterior chain · 8 exercises · 24 working sets · ~60–75 min</div>
+      <div class="split-card" onclick="openWorkout('gym-pull-b')">
+        <div class="split-dot" style="background:var(--pull)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Pull B <span class="badge badge-pull">Pull</span></div>
+          <div class="split-meta">Pull-up progression, lats & posterior chain · 8 exercises · 24 working sets · ~60–75 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('gym-upper-body')">
-      <div class="split-dot" style="background:var(--upper)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Upper Body</div>
-        <div class="split-meta">Chest, back, shoulders, arms & grip · 12 exercises · 26 working sets · ~65–80 min</div>
+      <div class="split-card" onclick="openWorkout('gym-upper-body')">
+        <div class="split-dot" style="background:var(--upper)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Upper Body</div>
+          <div class="split-meta">Chest, back, shoulders, arms & grip · 12 exercises · 26 working sets · ~65–80 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('gym-flex-push')">
-      <div class="split-dot" style="background:var(--push)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Flexible Push</div>
-        <div class="split-meta">3 chest · 2 shoulders · 2 triceps · 1 core</div>
+      <div class="split-card" onclick="openWorkout('gym-flex-push')">
+        <div class="split-dot" style="background:var(--push)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Flexible Push</div>
+          <div class="split-meta">3 chest · 2 shoulders · 2 triceps · 1 core</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('gym-flex-pull')">
-      <div class="split-dot" style="background:var(--pull)"></div>
-      <div class="split-info">
-        <div class="split-name">Gym Flexible Pull</div>
-        <div class="split-meta">3 back · 1 shoulders · 2 biceps · 1 forearms · 1 core</div>
+      <div class="split-card" onclick="openWorkout('gym-flex-pull')">
+        <div class="split-dot" style="background:var(--pull)"></div>
+        <div class="split-info">
+          <div class="split-name">Gym Flexible Pull</div>
+          <div class="split-meta">3 back · 1 shoulders · 2 biceps · 1 forearms · 1 core</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
+    </details>
 
-    <div class="section-label">Antagonist (Supersets)</div>
+    <details class="workout-menu" id="workout-menu-supersets" open>
+      <summary class="section-label">Antagonist (Supersets)</summary>
 
-    <div class="split-card" onclick="openWorkout('ant-1')">
-      <div class="split-dot" style="background:var(--ant)"></div>
-      <div class="split-info">
-        <div class="split-name">Antagonist Day 1 <span class="badge badge-ant">Supersets</span></div>
-        <div class="split-meta">Chest & back · 6 exercise pairs</div>
+      <div class="split-card" onclick="openWorkout('ant-1')">
+        <div class="split-dot" style="background:var(--ant)"></div>
+        <div class="split-info">
+          <div class="split-name">Antagonist Day 1 <span class="badge badge-ant">Supersets</span></div>
+          <div class="split-meta">Chest & back · 6 exercise pairs</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('ant-2')">
-      <div class="split-dot" style="background:var(--ant)"></div>
-      <div class="split-info">
-        <div class="split-name">Antagonist Day 2 <span class="badge badge-ant">Supersets</span></div>
-        <div class="split-meta">Shoulders & arms · 8 exercise pairs</div>
+      <div class="split-card" onclick="openWorkout('ant-2')">
+        <div class="split-dot" style="background:var(--ant)"></div>
+        <div class="split-info">
+          <div class="split-name">Antagonist Day 2 <span class="badge badge-ant">Supersets</span></div>
+          <div class="split-meta">Shoulders & arms · 8 exercise pairs</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
+    </details>
 
-    <div class="section-label">Explosive</div>
+    <details class="workout-menu" id="workout-menu-explosive" open>
+      <summary class="section-label">Explosive</summary>
 
-    <div class="split-card" onclick="openWorkout('kb-power')">
-      <div class="split-dot" style="background:var(--kb)"></div>
-      <div class="split-info">
-        <div class="split-name">KB Power <span class="badge badge-kb">Power</span></div>
-        <div class="split-meta">Swings · cleans · snatches · EMOM</div>
+      <div class="split-card" onclick="openWorkout('kb-power')">
+        <div class="split-dot" style="background:var(--kb)"></div>
+        <div class="split-info">
+          <div class="split-name">KB Power <span class="badge badge-kb">Power</span></div>
+          <div class="split-meta">Swings · cleans · snatches · EMOM</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
+    </details>
 
-    <div class="section-label">Core</div>
+    <details class="workout-menu" id="workout-menu-core" open>
+      <summary class="section-label">Core</summary>
 
-    <div class="split-card" onclick="openWorkout('ab-circuit')">
-      <div class="split-dot" style="background:var(--ab)"></div>
-      <div class="split-info">
-        <div class="split-name">AB Circuit <span class="badge badge-ab">Core</span></div>
-        <div class="split-meta">15 min AMRAP · KB + bodyweight finisher</div>
+      <div class="split-card" onclick="openWorkout('ab-circuit')">
+        <div class="split-dot" style="background:var(--ab)"></div>
+        <div class="split-info">
+          <div class="split-name">AB Circuit <span class="badge badge-ab">Core</span></div>
+          <div class="split-meta">15 min AMRAP · KB + bodyweight finisher</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
+    </details>
 
-    <div class="section-label">Travel — bands only</div>
+    <details class="workout-menu" id="workout-menu-cardio" open>
+      <summary class="section-label">Cardio</summary>
+    </details>
 
-    <div class="split-card" onclick="openWorkout('band-push')">
-      <div class="split-dot" style="background:var(--band)"></div>
-      <div class="split-info">
-        <div class="split-name">Band Push <span class="badge badge-band">Travel</span></div>
-        <div class="split-meta">Chest, shoulders & triceps · 6 exercises · ~40–50 min</div>
+    <details class="workout-menu" id="workout-menu-travel" open>
+      <summary class="section-label">Travel — bands only</summary>
+
+      <div class="split-card" onclick="openWorkout('band-push')">
+        <div class="split-dot" style="background:var(--band)"></div>
+        <div class="split-info">
+          <div class="split-name">Band Push <span class="badge badge-band">Travel</span></div>
+          <div class="split-meta">Chest, shoulders & triceps · 6 exercises · ~40–50 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
 
-    <div class="split-card" onclick="openWorkout('band-pull')">
-      <div class="split-dot" style="background:var(--band)"></div>
-      <div class="split-info">
-        <div class="split-name">Band Pull <span class="badge badge-band">Travel</span></div>
-        <div class="split-meta">Back, biceps & rear delts · 7 exercises · ~45–55 min</div>
+      <div class="split-card" onclick="openWorkout('band-pull')">
+        <div class="split-dot" style="background:var(--band)"></div>
+        <div class="split-info">
+          <div class="split-name">Band Pull <span class="badge badge-band">Travel</span></div>
+          <div class="split-meta">Back, biceps & rear delts · 7 exercises · ~45–55 min</div>
+        </div>
+        <div class="split-arrow">›</div>
       </div>
-      <div class="split-arrow">›</div>
-    </div>
+    </details>
 
     <div class="nav-spacer"></div>
   </div>
@@ -726,11 +748,11 @@
     <div class="movement-fields">
       <label>Machine or setup (optional) <input class="movement-input" name="setup" type="text" maxlength="120" placeholder="e.g. Cable tower 2, pulley at 5"></label>
       <div class="movement-set-fields">
-        <label>Working weight (kg) <input class="movement-input" name="workingKg" type="number" inputmode="decimal" step="any" placeholder="Use last logged load"></label>
+        <label>Working weight (kg) <input class="movement-input" name="workingKg" type="text" data-weight inputmode="decimal" pattern="-?([0-9]+([.,][0-9]*)?|[.,][0-9]+)" title="Enter a weight in kg, such as 12.5 or 12,5" placeholder="Use last logged load"></label>
         <label hidden>Working time (sec) <input class="movement-input" name="workingSeconds" type="number" inputmode="numeric" min="1" step="1" disabled></label>
       </div>
       <div class="movement-set-fields">
-        <label>PR weight (kg) <input class="movement-input" name="prKg" type="number" inputmode="decimal" step="any"></label>
+        <label>PR weight (kg) <input class="movement-input" name="prKg" type="text" data-weight inputmode="decimal" pattern="-?([0-9]+([.,][0-9]*)?|[.,][0-9]+)" title="Enter a weight in kg, such as 12.5 or 12,5"></label>
         <label><span id="movement-count-label">PR reps</span><input class="movement-input" name="prCount" type="number" inputmode="numeric" min="1" step="1"></label>
       </div>
     </div>
@@ -797,7 +819,7 @@
 
 <template id="past-set-template">
   <div class="log-row past-set-row">
-    <input class="log-input" name="kg" type="number" inputmode="decimal" step="any" placeholder="kg" aria-label="Weight in kilograms">
+    <input class="log-input" name="kg" type="text" data-weight inputmode="decimal" pattern="-?([0-9]+([.,][0-9]*)?|[.,][0-9]+)" title="Enter a weight in kg, such as 12.5 or 12,5" placeholder="kg" aria-label="Weight in kilograms">
     <input class="log-input" name="reps" type="number" inputmode="numeric" min="0" step="1" placeholder="reps" aria-label="Repetitions">
     <button type="button" class="past-set-button" aria-label="Remove set">Remove</button>
   </div>
@@ -2040,7 +2062,7 @@ function renderSets(idx) {
   container.innerHTML = sets.map((s, i) => `
     <div class="log-row" id="set-${idx}-${i}">
       <span class="log-set-num">${i + 1}</span>
-      <input class="log-input" type="number" inputmode="decimal" placeholder="kg" value="${s.kg}"
+      <input class="log-input" type="text" data-weight inputmode="decimal" pattern="-?([0-9]+([.,][0-9]*)?|[.,][0-9]+)" title="Enter a weight in kg, such as 12.5 or 12,5" placeholder="kg" aria-label="Weight in kilograms" value="${escapeWorkoutText(s.kg).replaceAll('"', '&quot;')}"
         onchange="updateSet(${idx},${i},'kg',this.value)" style="max-width:64px">
       <span class="log-x">×</span>
       <input class="log-input" type="number" inputmode="numeric" placeholder="reps" value="${s.reps}"
@@ -2051,6 +2073,21 @@ function renderSets(idx) {
     </div>`).join('');
 }
 
+function normalizeWeight(value) {
+  return String(value ?? '').replace(',', '.');
+}
+
+document.addEventListener('focusin', event => {
+  const input = event.target;
+  if (!input.matches('input[data-weight]')) return;
+  requestAnimationFrame(() => {
+    if (document.activeElement === input) {
+      const end = input.value.length;
+      input.setSelectionRange(end, end);
+    }
+  });
+});
+
 function updateSet(idx, setIdx, field, val) {
   setData[idx].sets[setIdx][field] = val;
 }
@@ -2059,6 +2096,7 @@ function toggleDone(idx, setIdx) {
   // Save current input values first
   const kgInput = document.querySelector(`#set-${idx}-${setIdx} input[placeholder="kg"]`);
   const repsInput = document.querySelector(`#set-${idx}-${setIdx} input[placeholder="reps"]`);
+  if (kgInput && !setData[idx].sets[setIdx].done && !kgInput.reportValidity()) return;
   if (kgInput) setData[idx].sets[setIdx].kg = kgInput.value;
   if (repsInput) setData[idx].sets[setIdx].reps = repsInput.value;
 
@@ -2094,6 +2132,10 @@ function stopTimer() {
 }
 
 function finishSession() {
+  for (const input of document.querySelectorAll('#workout-content input[data-weight]')) {
+    const [, exercise, set] = input.closest('.log-row').id.split('-');
+    if (setData[exercise].sets[set].done && !input.reportValidity()) return;
+  }
   if (!confirm('Save this session?')) return;
   stopTimer();
 
@@ -2110,7 +2152,8 @@ function finishSession() {
     g.exercises.forEach(ex => {
       const idx = exGlobalIdx++;
       const sets = (setData[idx] && setData[idx].sets) || [];
-      const doneSets = sets.filter(s => s.done && (s.kg || s.reps));
+      const doneSets = sets.filter(s => s.done && (s.kg || s.reps))
+        .map(set => ({ ...set, kg: normalizeWeight(set.kg) }));
       if (doneSets.length > 0) {
         const entry = { name: ex.name, sets: doneSets };
         if (ex.movementId) entry.movementId = ex.movementId;
@@ -2287,7 +2330,7 @@ function savePastWorkout(event) {
   const exercises = [];
   for (const card of document.querySelectorAll('#past-workout-exercises .ex-card')) {
     const sets = [...card.querySelectorAll('.past-set-row')].map(row => ({
-      kg: row.querySelector('[name="kg"]').value,
+      kg: normalizeWeight(row.querySelector('[name="kg"]').value),
       reps: row.querySelector('[name="reps"]').value,
       done: true
     })).filter(set => set.kg !== '' || set.reps !== '');
