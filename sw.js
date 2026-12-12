@@ -1,5 +1,5 @@
 // Cache version is auto-bumped by GitHub Actions on app updates.
-const CACHE = 'workouts-20261212101313';
+const CACHE = 'workouts-20261212101907';
 const ASSETS = [
   './',
   './index.html',
