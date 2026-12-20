@@ -77,21 +77,15 @@ function counts(){
  });
 }
 
-function syncInputs(){document.querySelectorAll('#screen-workout .log-row[id^="set-"]').forEach(row=>{const m=row.id.match(/^set-(\d+)-(\d+)$/);if(!m)return;const s=setData[+m[1]]?.sets?.[+m[2]];if(!s)return;const kg=row.querySelector('input[placeholder="kg"]'),reps=row.querySelector('input[placeholder="reps"]');if(kg)s.kg=kg.value;if(reps)s.reps=reps.value})}
 function saveActive(){
  if(!sessionActive||!currentWorkoutId||!sessionStart)return;
- syncInputs();
- const exerciseNames=[];
- const movementIds=[];
- eachExercise(currentWorkout,exercise=>{
-  exerciseNames.push(exercise.name);
-  movementIds.push(exercise.movementId ?? null);
- });
- const extraMoves=currentWorkout.flexible ? currentWorkout.groups.at(-1).exercises.map(exercise=>({
-  id:exercise.movementId,name:exercise.name,category:exercise.category,unit:exercise.unit
- })) : [];
+ syncWorkoutInputs();
+ const exercises=workoutExercises(currentWorkout);
  localStorage.setItem(ACTIVE_KEY,JSON.stringify({
-  workoutId:currentWorkoutId,sessionStart,savedAt:Date.now(),exerciseNames,movementIds,setData,extraMoves
+  workoutId:currentWorkoutId,sessionStart,savedAt:Date.now(),
+  exerciseNames:exercises.map(exercise=>exercise.name),
+  movementIds:exercises.map(exercise=>exercise.movementId ?? null),setData,
+  layout:currentWorkout.flexible ? exercises.map(moveLayout) : undefined
  }));
 }
 function clearActive(){localStorage.removeItem(ACTIVE_KEY)}
@@ -104,19 +98,20 @@ function persistence(){
  const us=updateSet;updateSet=function(...a){us(...a);saveActive()};
  const td=toggleDone;toggleDone=function(...a){td(...a);saveActive()};
  const as=addSet;addSet=function(...a){as(...a);saveActive()};
- const fs=finishSession;finishSession=function(){syncInputs();fs();if(!sessionActive)clearActive()};
+ const fs=finishSession;finishSession=function(){syncWorkoutInputs();fs();if(!sessionActive)clearActive()};
  const gh=goHome;goHome=function(){gh();if(!sessionActive)clearActive()};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveActive();else if(sessionActive)timerNow()});window.addEventListener('pagehide',saveActive);
 }
 function restore(){
  const s=savedActive();if(!s?.workoutId||!s.sessionStart||!WORKOUTS[s.workoutId])return;
  if(Date.now()-s.sessionStart>12*60*60*1000&&!confirm('An unfinished workout from more than 12 hours ago was found. Resume it?')){clearActive();return}
- openWorkout(s.workoutId,s.movementIds ?? [],s.exerciseNames ?? [],s.extraMoves ?? []);
+ openWorkout(s.workoutId,s);
  let index=0;
  eachExercise(currentWorkout,exercise=>{
-  const savedName=s.exerciseNames?.[index]??exercise.replaces??exercise.name;
-  const savedSets=s.setData?.[index];
-  const matches=exercise.movementId ? s.movementIds?.[index]===exercise.movementId : savedName===exercise.name;
+  const savedIndex=exercise.resumeIndex ?? index;
+  const savedName=s.exerciseNames?.[savedIndex]??exercise.replaces??exercise.name;
+  const savedSets=s.setData?.[savedIndex];
+  const matches=exercise.movementId ? s.movementIds?.[savedIndex]===exercise.movementId : savedName===exercise.name;
   if(matches&&savedSets)setData[index]=savedSets;
   index++;
  });
